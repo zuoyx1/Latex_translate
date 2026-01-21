@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学公式识别与翻译系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- 引入MathJax来渲染LaTeX公式 -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 数学公式识别与翻译系统</h1>
+            <p class="subtitle">支持截图识别数学公式并转换为LaTeX格式，智能翻译为中文</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：上传区域 -->
+            <div class="upload-section">
+                <div class="card">
+                    <h2>📤 上传图片</h2>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📷</div>
+                        <p>拖拽图片到这里，或点击选择文件</p>
+                        <p class="upload-hint">支持 PNG, JPG, JPEG 格式</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                            选择图片
+                        </button>
+                    </div>
+
+                    <div class="preview-area" id="previewArea" style="display: none;">
+                        <img id="previewImage" src="" alt="预览图片">
+                        <button class="btn btn-secondary" onclick="clearImage()">
+                            重新选择
+                        </button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-large btn-primary" onclick="processImage('latex')" id="btnLatex">
+                            🔤 识别为LaTeX
+                        </button>
+                        <button class="btn btn-large btn-success" onclick="processImage('full')" id="btnFull">
+                            🚀 识别并翻译
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LaTeX输入区域 -->
+                <div class="card">
+                    <h2>✏️ 或直接输入LaTeX文本</h2>
+                    <textarea id="latexInput" rows="6" placeholder="在这里输入LaTeX格式的文本...&#10;例如: The equation is $E = mc^2$"></textarea>
+                    <button class="btn btn-primary" onclick="translateLatex()">
+                        翻译为中文
+                    </button>
+                </div>
+            </div>
+
+            <!-- 右侧：结果显示区域 -->
+            <div class="result-section">
+                <div class="card">
+                    <h2>📊 识别结果</h2>
+                    
+                    <div class="loading" id="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>处理中，请稍候...</p>
+                    </div>
+
+                    <div class="result-content" id="resultContent" style="display: none;">
+                        <!-- LaTeX原文 -->
+                        <div class="result-block">
+                            <div class="result-header">
+                                <h3>📝 LaTeX原文</h3>
+                                <button class="btn btn-small" onclick="copyText('latexResult')">复制</button>
+                            </div>
+                            <div class="code-block" id="latexResult"></div>
+                        </div>
+
+                        <!-- 渲染的公式 -->
+                        <div class="result-block">
+                            <h3>🎨 公式渲染</h3>
+                            <div class="formula-render" id="formulaRender"></div>
+                        </div>
+
+                        <!-- 中文翻译 -->
+                        <div class="result-block" id="translationBlock" style="display: none;">
+                            <div class="result-header">
+                                <h3>🇨🇳 中文翻译</h3>
+                                <button class="btn btn-small" onclick="copyText('translationResult')">复制</button>
+                            </div>
+                            <div class="code-block" id="translationResult"></div>
+                        </div>
+
+                        <!-- 翻译后的渲染 -->
+                        <div class="result-block" id="translationRenderBlock" style="display: none;">
+                            <h3>🎨 翻译后渲染</h3>
+                            <div class="formula-render" id="translationRender"></div>
+                        </div>
+                    </div>
+
+                    <div class="error-message" id="errorMessage" style="display: none;">
+                        <div class="error-icon">⚠️</div>
+                        <p id="errorText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 提示：支持包含数学公式的文本识别，自动保留LaTeX公式格式</p>
+            <p class="copyright">© 2026 数学公式识别与翻译系统</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

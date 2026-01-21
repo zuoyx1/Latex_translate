@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学公式识别与翻译工具</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 数学公式识别与翻译工具</h1>
+            <p class="subtitle">将图片或文档中的数学内容转换为LaTeX并翻译</p>
+        </header>
+
+        <!-- 模式选择 -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="full">图片完整处理</button>
+            <button class="mode-btn" data-mode="latex">图片转LaTeX</button>
+            <button class="mode-btn" data-mode="doc">DOC转LaTeX+翻译</button>
+            <button class="mode-btn" data-mode="pdf">PDF转LaTeX+翻译</button>
+            <button class="mode-btn" data-mode="translate">文本翻译</button>
+        </div>
+
+        <!-- 上传区域 -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+                <p class="upload-text">拖拽图片到这里或点击选择</p>
+                <p class="upload-hint">支持 PNG, JPG, JPEG 格式</p>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+            </div>
+            <div class="preview-box" id="previewBox" style="display: none;">
+                <img id="preview" alt="预览图片">
+                <button class="remove-btn" id="removeBtn">&times;</button>
+            </div>
+        </div>
+
+        <!-- 翻译方向选择（仅在文本翻译模式显示） -->
+        <div class="translation-direction" id="translationDirection" style="display: none;">
+            <label for="directionSelect">翻译方向：</label>
+            <select id="directionSelect">
+                <option value="auto">自动检测</option>
+                <option value="zh-en">中文 → 英文</option>
+                <option value="en-zh">英文 → 中文</option>
+            </select>
+        </div>
+
+        <!-- 文本输入区域（仅在翻译模式显示） -->
+        <div class="text-input-section" id="textInputSection" style="display: none;">
+            <textarea 
+                id="textInput" 
+                placeholder="请输入要翻译的文本（支持LaTeX格式）..."
+                rows="8"
+            ></textarea>
+        </div>
+
+        <!-- 处理按钮 -->
+        <div class="action-section">
+            <button class="process-btn" id="processBtn" disabled>
+                <span class="btn-text">开始处理</span>
+                <span class="spinner" style="display: none;"></span>
+            </button>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <!-- 原文区域（仅在文档处理模式显示） -->
+            <div class="result-box" id="originalBox" style="display: none;">
+                <h2>📄 原文内容</h2>
+                <div class="result-content" id="originalResult"></div>
+            </div>
+
+            <!-- LaTeX结果 -->
+            <div class="result-box" id="latexBox">
+                <h2>📝 LaTeX格式</h2>
+                <div class="result-content" id="latexResult"></div>
+                <button class="copy-btn" onclick="copyToClipboard('latex')">复制LaTeX</button>
+            </div>
+
+            <!-- 翻译结果 -->
+            <div class="result-box" id="translateBox">
+                <h2>🌏 中文翻译</h2>
+                <div class="result-content math-render" id="translatedResult"></div>
+                <button class="copy-btn" onclick="copyToClipboard('translated')">复制翻译</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by OpenAI GPT-4 Vision & GPT-4</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
